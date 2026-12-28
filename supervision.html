@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الإشراف الهندسي | الهيكل الإبداعي</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial;
+  background: #f7f8fa;
+  color: #172d45;
+}
+
+header {
+  background: #172d45;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+
+header h1 { color: #d6b36a; }
+
+header a { color: white; }
+
+section { padding: 40px 7%; }
+
+h2 { text-align: center; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.item {
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.item p {
+  text-align: center;
+  font-weight: bold;
+}
+
+footer {
+  background: #101f30;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000e;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+}
+
+.lightbox button {
+  position: absolute;
+  padding: 10px 16px;
+  background: #172d45;
+  color: white;
+  border: 1px solid #d6b36a;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.close { top: 20px; right: 20px; }
+.prev { right: 15px; top: 50%; }
+.next { left: 15px; top: 50%; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>الإشراف الهندسي</h1>
+<p>متابعة المشاريع وضمان جودة التنفيذ</p>
+<a href="index.html">العودة للرئيسية</a>
+</header>
+
+<section>
+<h2>معرض أعمال الإشراف الهندسي</h2>
+
+<div class="gallery">
+
+<div class="item">
+<img src="media/images/supervision1.jpg" alt="متابعة موقع البناء">
+<p>متابعة مواقع البناء</p>
+</div>
+
+<div class="item">
+<img src="media/images/supervision2.jpg" alt="الإشراف على التنفيذ">
+<p>الإشراف على التنفيذ</p>
+</div>
+
+<div class="item">
+<img src="media/images/supervision3.jpg" alt="فحص جودة الأعمال">
+<p>فحص جودة الأعمال</p>
+</div>
+
+<div class="item">
+<img src="media/images/supervision4.jpg" alt="متابعة الأعمال الخرسانية">
+<p>متابعة الأعمال الخرسانية</p>
+</div>
+
+<div class="item">
+<img src="media/images/supervision5.jpg" alt="مراحل تنفيذ المباني">
+<p>مراحل تنفيذ المباني</p>
+</div>
+
+<div class="item">
+<img src="media/images/supervision6.jpg" alt="استلام الأعمال الهندسية">
+<p>استلام الأعمال الهندسية</p>
+</div>
+
+</div>
+</section>
+
+<div class="lightbox" id="lightbox">
+<button class="close" onclick="closeImage()">×</button>
+<button class="prev" onclick="changeImage(-1)">❯</button>
+<img id="largeImage" src="" alt="صورة مكبرة">
+<button class="next" onclick="changeImage(1)">❮</button>
+</div>
+
+<footer>الهيكل الإبداعي للهندسة والبناء © Monged Elgaily</footer>
+
+<script>
+const images = [...document.querySelectorAll('.gallery img')];
+let current = 0;
+
+images.forEach((img, i) => {
+  img.onclick = () => {
+    current = i;
+    showImage();
+    document.getElementById('lightbox').classList.add('active');
+  };
+});
+
+function showImage() {
+  document.getElementById('largeImage').src = images[current].src;
+}
+
+function changeImage(step) {
+  current = (current + step + images.length) % images.length;
+  showImage();
+}
+
+function closeImage() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+document.getElementById('lightbox').onclick = e => {
+  if (e.target.id === 'lightbox') closeImage();
+};
+</script>
+
+</body>
+</html>

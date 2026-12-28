@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>الهيكل الإبداعي للهندسة والبناء</title>
+
+<meta name="description" content="الهيكل الإبداعي للهندسة والبناء - التصميم المعماري والإنشائي والإشراف الهندسي وتنفيذ المباني في السودان.">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+	* {
+	box-sizing: border-box;
+	}
+
+	html {
+	scroll-behavior: smooth;
+	}
+
+	body {
+	margin: 0;
+	font-family: Tahoma, Arial, sans-serif;
+	color: #172d45;
+	background: #f7f8fa;
+	}
+
+	/* Header */
+
+	header {
+	background: #172d45;
+	color: white;
+	padding: 20px 7%;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 15px;
+	}
+
+	.logo {
+	color: #d6b36a;
+	font-size: 25px;
+	font-weight: bold;
+	}
+
+	nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+	}
+
+	nav a {
+	color: white;
+	text-decoration: none;
+	transition: 0.3s;
+	}
+
+	nav a:hover {
+	color: #d6b36a;
+	}
+
+	/* Hero */
+
+	.hero {
+	background: linear-gradient(120deg, #172d45, #47637c);
+	color: white;
+	padding: 100px 8%;
+	text-align: center;
+	}
+
+	.hero h1 {
+	font-size: 38px;
+	color: #d6b36a;
+	}
+
+	.hero p {
+	font-size: 19px;
+	line-height: 2;
+	margin-bottom: 30px;
+	}
+
+	.btn {
+	display: inline-block;
+	background: #d6b36a;
+	color: #172d45;
+	padding: 13px 25px;
+	text-decoration: none;
+	border-radius: 5px;
+	font-weight: bold;
+	transition: 0.3s;
+	}
+
+	.btn:hover {
+	background: white;
+	transform: translateY(-3px);
+	}
+
+	/* Sections */
+
+	section {
+	padding: 60px 8%;
+	}
+
+	h2 {
+	text-align: center;
+	margin-bottom: 30px;
+	color: #172d45;
+	}
+
+	.about {
+	text-align: center;
+	line-height: 2.2;
+	max-width: 850px;
+	margin: auto;
+	font-size: 17px;
+	}
+
+	/* Services */
+
+	.services {
+	background: #edf0f3;
+	}
+
+	.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 20px;
+	}
+
+	.card {
+	background: white;
+	padding: 30px;
+	text-align: center;
+	border-bottom: 4px solid #d6b36a;
+	border-radius: 8px;
+	transition: 0.3s;
+	}
+
+	.card:hover {
+	transform: translateY(-5px);
+	}
+
+	.card h3 {
+	color: #172d45;
+	}
+
+	.card p {
+	line-height: 1.8;
+	}
+
+	/* Contact */
+
+	.contact {
+	background: #172d45;
+	color: white;
+	text-align: center;
+	line-height: 2.2;
+	}
+
+	.contact h2 {
+	color: #d6b36a;
+	}
+
+	.contact p {
+	margin: 15px 0;
+	}
+
+	.contact a {
+	color: #d6b36a;
+	text-decoration: none;
+	}
+
+	.contact a:hover {
+	color: white;
+	}
+
+	.facebook-link,
+	.whatsapp-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	margin: 10px;
+	padding: 12px 20px;
+	border: 1px solid #d6b36a;
+	border-radius: 7px;
+	font-weight: bold;
+	transition: 0.3s;
+	}
+
+	.facebook-link:hover,
+	.whatsapp-link:hover {
+	background: #d6b36a;
+	color: #172d45 !important;
+	}
+
+	.facebook-link i,
+	.whatsapp-link i {
+	font-size: 21px;
+	}
+
+	/* Footer */
+
+	footer {
+	background: #101f30;
+	color: white;
+	text-align: center;
+	padding: 20px;
+	}
+
+	/* Mobile */
+
+	@media (max-width: 600px) {
+
+	header {
+	justify-content: center;
+	text-align: center;
+	}
+
+	nav {
+	justify-content: center;
+	gap: 12px;
+	}
+
+	nav a {
+	font-size: 14px;
+	}
+
+	.hero {
+	padding: 65px 6%;
+	}
+
+	.hero h1 {
+	font-size: 27px;
+	}
+
+	.hero p {
+	font-size: 16px;
+	}
+
+	section {
+	padding: 45px 6%;
+	}
+
+	.logo {
+	font-size: 22px;
+	}
+
+	.facebook-link,
+	.whatsapp-link {
+	width: 90%;
+	margin: 8px auto;
+	}
+
+	}
+
+	.service-link {
+	display: block;
+	text-decoration: none;
+	color: #172d45;
+	cursor: pointer;
+	}
+
+	.service-link span {
+	display: inline-block;
+	margin-top: 15px;
+	color: #b18b42;
+	font-weight: bold;
+	}
+
+	.service-link:hover {
+	background: #172d45;
+	color: white;
+	}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">الهيكل الإبداعي</div>
+
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#about">من نحن</a>
+    <a href="#services">خدماتنا</a>
+    <a href="#contact">اتصل بنا</a>
+  </nav>
+
+</header>
+
+<main>
+
+<div class="hero" id="home">
+
+  <h1>نبني المستقبل بإبداع هندسي</h1>
+
+  <p>التصميم والإشراف وتنفيذ المباني</p>
+
+  <a href="#services" class="btn">
+    اكتشف خدماتنا
+  </a>
+
+</div>
+
+<section id="about">
+
+  <h2>من نحن</h2>
+
+  <p class="about">
+    الهيكل الإبداعي مكتب هندسي متخصص في التصميم
+    المعماري والإنشائي والإشراف الهندسي وتنفيذ المباني.
+    نسعى لتقديم حلول هندسية مبتكرة تجمع بين الجودة
+    والإبداع والدقة في التنفيذ.
+    <br>
+    الخرطوم شارع عبيد ختم جنوب البلابل – السودان.
+  </p>
+
+</section>
+
+<section class="services" id="services">
+
+  <h2>خدماتنا الهندسية</h2>
+
+  <div class="cards">
+	  <a href="architecture.html" class="card service-link">
+		  <h3>التصميم المعماري</h3>
+		  <p>تصميم المباني والواجهات المعمارية.</p>
+		  <span>
+			  اضغط لمشاهدة الأعمال <i class="fas fa-arrow-left"></i>
+		  </span>
+	  </a>
+    
+<a href="structural.html" class="card service-link">
+  <h3>التصميم الإنشائي</h3>
+  <p>إعداد المخططات والحلول الإنشائية.</p>
+  <span>اضغط لمشاهدة الأعمال
+    <i class="fas fa-arrow-left"></i>
+  </span>
+</a>
+
+
+<a href="supervision.html" class="card service-link">
+  <h3>الإشراف الهندسي</h3>
+  <p>الإشراف ومتابعة المشاريع.</p>
+  <span>اضغط لمشاهدة الأعمال</span>
+</a>
+
+      <a href="execution.html" class="card service-link">
+  <h3>تنفيذ المباني</h3>
+  <p>تنفيذ المشاريع والأعمال الإنشائية.</p>
+  <span>اضغط لمشاهدة الأعمال</span>
+</a>
+
+  </div>
+
+</section>
+
+<section class="contact" id="contact">
+
+  <h2>تواصل معنا</h2>
+
+  <p>
+    <i class="fas fa-location-dot"></i>
+    الخرطوم شارع عبيد ختم جنوب البلابل – السودان
+  </p>
+
+  <p>
+    <i class="fas fa-phone"></i>
+    مكالمات:
+    <a href="tel:+249123389838">0123389838</a>
+    |
+    <a href="tel:+249917787444">0917787444</a>
+  </p>
+
+  <a href="https://www.facebook.com/groups/275558880218785/"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="facebook-link">
+
+     <i class="fab fa-facebook-f"></i>
+     <span>تابعنا على فيسبوك</span>
+
+  </a>
+
+  <a href="https://wa.me/249123389838"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="whatsapp-link">
+
+     <i class="fab fa-whatsapp"></i>
+     <span>تواصل معنا عبر واتساب</span>
+
+  </a>
+
+  <p>الهيكل الإبداعي للهندسة والبناء</p>
+
+</section>
+
+</main>
+
+<footer>
+
+  جميع الحقوق محفوظة © Monged Elgaily
+
+</footer>
+
+</body>
+</html>

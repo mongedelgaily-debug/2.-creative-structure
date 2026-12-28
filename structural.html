@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>التصميم الإنشائي | الهيكل الإبداعي</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial;
+  background: #f7f8fa;
+  color: #172d45;
+}
+
+header {
+  background: #172d45;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+header h1 {
+  color: #d6b36a;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+}
+
+section {
+  padding: 40px 7%;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+
+.item {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #0001;
+}
+
+.item img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.item img:hover {
+  transform: scale(1.02);
+}
+
+.item p {
+  text-align: center;
+  font-weight: bold;
+}
+
+footer {
+  background: #101f30;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* تكبير الصور */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.lightbox button {
+  position: absolute;
+  background: #172d45;
+  color: white;
+  border: 1px solid #d6b36a;
+  font-size: 25px;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.close {
+  top: 20px;
+  right: 20px;
+}
+
+.prev {
+  right: 20px;
+  top: 50%;
+}
+
+.next {
+  left: 20px;
+  top: 50%;
+}
+
+@media(max-width:600px) {
+  .lightbox img {
+    max-width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>التصميم الإنشائي</h1>
+  <p>الدقة الهندسية وأمان المنشآت</p>
+  <a href="index.html">العودة إلى الصفحة الرئيسية</a>
+</header>
+
+<section>
+
+<h2>معرض الأعمال الإنشائية</h2>
+
+<div class="gallery">
+
+  <div class="item">
+    <img src="media/images/structural1.jpg" alt="المخططات الإنشائية">
+    <p>المخططات الإنشائية</p>
+  </div>
+
+  <div class="item">
+    <img src="media/images/structural2.jpg" alt="تصميم الأساسات">
+    <p>تصميم الأساسات</p>
+  </div>
+
+  <div class="item">
+    <img src="media/images/structural3.jpg" alt="الأعمدة الخرسانية">
+    <p>الأعمدة الخرسانية</p>
+  </div>
+
+  <div class="item">
+    <img src="media/images/structural4.jpg" alt="الكمرات الخرسانية">
+    <p>الكمرات الخرسانية</p>
+  </div>
+
+  <div class="item">
+    <img src="media/images/structural5.jpg" alt="الهياكل الخرسانية">
+    <p>الهياكل الخرسانية</p>
+  </div>
+
+  <div class="item">
+    <img src="media/images/structural6.jpg" alt="تنفيذ الأسقف">
+    <p>الأسقف الخرسانية</p>
+  </div>
+
+</div>
+
+</section>
+
+<div class="lightbox" id="lightbox">
+
+  <button class="close" onclick="closeImage()">&times;</button>
+  <button class="prev" onclick="changeImage(-1)">&#10095;</button>
+
+  <img id="largeImage" src="" alt="صورة إنشائية مكبرة">
+
+  <button class="next" onclick="changeImage(1)">&#10094;</button>
+
+</div>
+
+<footer>
+  الهيكل الإبداعي للهندسة والبناء
+  <br>
+  جميع الحقوق محفوظة © Monged Elgaily
+</footer>
+
+<script>
+const images = [...document.querySelectorAll('.gallery img')];
+
+let current = 0;
+
+images.forEach((img, index) => {
+  img.onclick = () => {
+    current = index;
+    showImage();
+    document.getElementById('lightbox').classList.add('active');
+  };
+});
+
+function showImage() {
+  document.getElementById('largeImage').src = images[current].src;
+}
+
+function changeImage(step) {
+  current = (current + step + images.length) % images.length;
+  showImage();
+}
+
+function closeImage() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+document.getElementById('lightbox').onclick = function(e) {
+  if (e.target === this) closeImage();
+};
+
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('lightbox').classList.contains('active')) return;
+
+  if (e.key === 'Escape') closeImage();
+  if (e.key === 'ArrowRight') changeImage(-1);
+  if (e.key === 'ArrowLeft') changeImage(1);
+});
+</script>
+
+</body>
+</html>

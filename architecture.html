@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>التصميم المعماري | الهيكل الإبداعي</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial;
+  background: #f7f8fa;
+  color: #172d45;
+}
+
+header {
+  background: #172d45;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+header h1 {
+  color: #d6b36a;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+}
+
+section {
+  padding: 40px 7%;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 20px;
+}
+
+.gallery img,
+.gallery video {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #ddd;
+}
+
+.item {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #0001;
+}
+
+.item p {
+  text-align: center;
+  font-weight: bold;
+}
+
+footer {
+  background: #101f30;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* تكبير الصور */
+
+.gallery img {
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lightbox button {
+  position: absolute;
+  background: #172d45;
+  color: white;
+  border: 1px solid #d6b36a;
+  font-size: 25px;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 6px;
+}
+
+.close-lightbox {
+  top: 20px;
+  right: 20px;
+}
+
+.prev-image {
+  right: 20px;
+  top: 50%;
+}
+
+.next-image {
+  left: 20px;
+  top: 50%;
+}
+
+@media(max-width:600px) {
+  .lightbox img {
+    max-width: 100%;
+  }
+
+  .prev-image {
+    right: 5px;
+  }
+
+  .next-image {
+    left: 5px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>التصميم المعماري</h1>
+  <p>إبداع في تصميم المباني والواجهات</p>
+  <a href="index.html">العودة إلى الصفحة الرئيسية</a>
+</header>
+
+<section>
+
+<h2>معرض الصور المعمارية</h2>
+
+<div class="gallery">
+
+  <div class="item">
+    <img src="media/images/house1.jpg" alt="تصميم منزل">
+    <p>تصميم المنازل</p>
+  </div>
+
+  <div class="item">
+    <img src="media/images/house2.jpg" alt="تصميم فيلا">
+    <p>تصميم الفلل</p>
+  </div>
+
+  <div class="item">
+    <img src="media/images/building1.jpg" alt="مبنى تجاري">
+    <p>المباني التجارية</p>
+  </div>
+
+  <div class="item">
+    <img src="media/images/interior1.jpg" alt="تصميم داخلي">
+    <p>التصميم الداخلي</p>
+  </div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>معرض الفيديوهات المعمارية</h2>
+
+<div class="gallery">
+
+  <div class="item">
+    <video controls preload="metadata">
+      <source src="media/videos/house1.mp4" type="video/mp4">
+      متصفحك لا يدعم تشغيل الفيديو.
+    </video>
+    <p>جولة في تصميم منزل</p>
+  </div>
+
+  <div class="item">
+    <video controls preload="metadata">
+      <source src="media/videos/design1.mp4" type="video/mp4">
+      متصفحك لا يدعم تشغيل الفيديو.
+    </video>
+    <p>عرض تصميم معماري</p>
+  </div>
+
+</div>
+
+</section>
+
+<footer>
+  الهيكل الإبداعي للهندسة والبناء
+</footer>
+
+<div class="lightbox" id="lightbox">
+
+  <button class="close-lightbox" onclick="closeImage()">
+    &times;
+  </button>
+
+  <button class="prev-image" onclick="changeImage(-1)">
+    &#10095;
+  </button>
+
+  <img id="lightboxImage" src="" alt="صورة معمارية مكبرة">
+
+  <button class="next-image" onclick="changeImage(1)">
+    &#10094;
+  </button>
+
+</div>
+
+<script>
+const galleryImages = Array.from(
+  document.querySelectorAll('.gallery img')
+);
+
+let currentImage = 0;
+
+galleryImages.forEach((img, index) => {
+  img.addEventListener('click', () => {
+    currentImage = index;
+    showImage();
+    document.getElementById('lightbox').classList.add('active');
+  });
+});
+
+function showImage() {
+  document.getElementById('lightboxImage').src =
+    galleryImages[currentImage].src;
+}
+
+function changeImage(direction) {
+  currentImage =
+    (currentImage + direction + galleryImages.length)
+    % galleryImages.length;
+
+  showImage();
+}
+
+function closeImage() {
+  document.getElementById('lightbox').classList.remove('active');
+}
+
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeImage();
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (!document.getElementById('lightbox').classList.contains('active')) return;
+
+  if (e.key === 'Escape') closeImage();
+  if (e.key === 'ArrowRight') changeImage(-1);
+  if (e.key === 'ArrowLeft') changeImage(1);
+});
+</script>
+
+</body>
+</html>
